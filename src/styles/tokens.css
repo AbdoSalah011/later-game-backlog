@@ -1,0 +1,61 @@
+/**
+ * Design tokens — derived from the LATER Figma export (visual analysis).
+ * These are intentionally isolated in one file: swapping in official
+ * Figma Styles later means editing values here only, never component code.
+ */
+
+:root {
+  /* Color */
+  --bg-base: #fafafa;
+  --bg-surface: #ffffff;
+  --text-primary: #111111;
+  --text-secondary: #8a8a8e;
+  --border-subtle: #e7e7e7;
+
+  --action-primary-bg: #111111;
+  --action-primary-text: #ffffff;
+
+  --danger: #f14a4a;
+  --danger-bg: #fde8e8;
+  --warning-amber: #f9c93b;
+
+  /* Footer is fixed dark in both themes per Figma */
+  --footer-bg: #131416;
+  --footer-text: #ffffff;
+  --footer-text-secondary: #9ca0a6;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+
+  /* Spacing (8px base scale) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+  --space-7: 96px;
+
+  /* Shadow */
+  --shadow-hover: 0 4px 20px rgba(17, 17, 17, 0.08);
+
+  /* Typography — placeholders pending official Figma text styles */
+  --font-display: 'Bungee', system-ui, sans-serif;
+  --font-body: 'Quicksand', system-ui, sans-serif;
+}
+
+.dark {
+  --bg-base: #131416;
+  --bg-surface: #1c1e22;
+  --text-primary: #ffffff;
+  --text-secondary: #9ca0a6;
+  --border-subtle: #2a2c31;
+
+  --action-primary-bg: #ffffff;
+  --action-primary-text: #111111;
+
+  /* danger / amber / footer intentionally unchanged: semantic + always-dark */
+  --shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.4);
+}

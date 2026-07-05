@@ -1,0 +1,69 @@
+@import './tokens.css';
+/*
+  NOTE: --font-display / --font-body reference 'Bungee' and 'Quicksand'.
+  Once real Figma type styles are confirmed, self-host the chosen font files
+  (e.g. via @font-face in this file, or fontsource packages) rather than a
+  runtime Google Fonts request, for better performance and offline builds.
+  Until then the CSS custom properties fall back to system-ui.
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border-subtle;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg-base text-text-primary font-body antialiased transition-colors duration-200;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-body font-bold;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--action-primary-bg);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--text-primary);
+    color: var(--bg-base);
+  }
+}
+
+@layer components {
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100]
+      focus:bg-bg-surface focus:text-text-primary focus:px-4 focus:py-2 focus:rounded-md;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-border-subtle;
+    background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    background-size: 1000px 100%;
+    @apply animate-shimmer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
